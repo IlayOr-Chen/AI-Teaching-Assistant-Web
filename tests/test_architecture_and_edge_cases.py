@@ -306,6 +306,7 @@ def test_all_required_markdown_deliverables_and_deployment_configs_exist() -> No
     project_root = Path(__file__).resolve().parent.parent
     required_files = [
         "README.md",
+        "TESTING.md",
         ".env.example",
         "requirements.txt",
         "Procfile",
