@@ -119,7 +119,7 @@ def test_haversine_distance_calculation_accuracy() -> None:
         calculate_distance_meters(32.0, 195.0, 32.0, 35.0)
 
 
-def test_rotating_qr_token_generation_and_expiration(
+def test_static_session_qr_token_generation_and_invalidation(
     attendance_env: tuple[AppConfig, FirebaseRepository, AttendanceManager]
 ) -> None:
     """

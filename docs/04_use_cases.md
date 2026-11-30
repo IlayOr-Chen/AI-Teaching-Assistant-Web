@@ -9,6 +9,41 @@
 
 Every feature in the Web-Based AI Teaching Assistant is specified and tested across both **Happy Cases** (normal live lecture operation) and **Edge Cases** (sensor/permission denials, buddy-punching, back-row occlusion, missing captions, Gemini high-demand spikes, and single-submission homework cohorts).
 
+### System Use Case Diagram
+
+```mermaid
+flowchart LR
+    Lecturer(("Lecturer"))
+    Student(("Student"))
+    ExternalAI(("Google Gemini & YouTube"))
+
+    subgraph Platform["Web-Based AI Teaching Assistant"]
+        UC1(["UC-01: Restricted Sign-In & Excel Roster Sync"])
+        UC2(["UC-02: Smart QR + GPS Geofenced Attendance"])
+        UC3(["UC-03: Local YOLOv8n Headcount & CSV/XLSX Export"])
+        UC4(["UC-04: Public/Private/Anonymous Threaded Comments"])
+        UC5(["UC-05: On-the-Spot Mutable Live Polls"])
+        UC6(["UC-06: YouTube AI Lecture Video Summarizer"])
+        UC7(["UC-07: Gated BYOK Homework Review & Peer Comparison"])
+    end
+
+    Lecturer --> UC1
+    Lecturer --> UC2
+    Lecturer --> UC3
+    Lecturer --> UC4
+    Lecturer --> UC5
+    Lecturer --> UC6
+    Lecturer --> UC7
+
+    Student --> UC2
+    Student --> UC4
+    Student --> UC5
+    Student --> UC7
+
+    UC6 -.-> ExternalAI
+    UC7 -.-> ExternalAI
+```
+
 ---
 
 ## UC-01: Restricted Lecturer Sign-In & Hebrew Course Roster Management
