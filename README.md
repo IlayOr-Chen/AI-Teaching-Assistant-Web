@@ -41,6 +41,20 @@ This platform is a self-contained, single-server, mobile-first **Web-Based AI Te
 * No Moodle / university LMS integration, no Zoom REST API integration, no student government/university ID numbers (students authenticate by roster email/name only), and no facial recognition / biometric identification.
 * Restricted Lecturer authentication (`adminL@gmail.com` / `12345`, case-insensitive email, salted PBKDF2-HMAC-SHA256 + signed HTTP-only JWT cookie; public lecturer self-registration disabled with `403 Forbidden`).
 
+### Live UI Preview (Classroom Screenshots)
+
+| Lecturer Attendance (Leaflet GPS + Static QR) | Local YOLOv8n Classroom Headcount |
+| :---: | :---: |
+| ![Attendance Map and QR](docs/screenshots/01_attendance_map_qr.png) | ![YOLO Classroom Headcount](docs/screenshots/02_roster_yolo.png) |
+
+| Student Mobile Portal (Polls & Attendance History) | AI Lecture Video Summarizer (YouTube) |
+| :---: | :---: |
+| ![Student Mobile Portal](docs/screenshots/03_student_portal.png) | ![Video AI Summary Card](docs/screenshots/04_video_ai_summary.png) |
+
+| Deep BYOK Homework Review & Peer Comparison |
+| :---: |
+| ![Homework Review and Peer Comparison](docs/screenshots/05_homework_peer_comparison.png) |
+
 ---
 
 ## 3. Repository Structure & Software Engineering Documentation
@@ -50,12 +64,13 @@ AI-Teaching-Assistant-Web/
 ├── assets/
 │   └── courseid_130158_participants.xlsx   # 104-student Hebrew course roster (2 empty/NaN groups)
 ├── docs/
+│   ├── screenshots/                        # Real UI screenshots embedded in README.md
 │   ├── 01_tools_report.md                  # Technical Tools Report, Empirical Benchmarks & Real Pivots
 │   ├── 02_SoW.md                           # Statement of Work (Objectives, Scope, Roles, Milestones, AC)
 │   ├── 03_SRS.md                           # Software Requirements Specification, RTDB Schema & REST API
-│   ├── 04_use_cases.md                     # Main Use Cases & Client Stories (Happy & Edge Cases)
+│   ├── 04_use_cases.md                     # Main Use Cases, Use Case Diagram & Client Stories
 │   ├── 05_architecture_and_diagrams.md     # Component, Low-Level Class (13 classes) & Sequence Diagrams
-│   ├── 06_testing_strategy.md              # Class-by-Class Testing Strategy & 52-Test Pytest Report
+│   ├── 06_testing_strategy.md              # Full Testing Strategy, Manual E2E Matrix & 52-Test Pytest Log
 │   └── 07_conclusion.md                    # Conclusion, Real-Life Results, Vibe Coding Reflection & Future Work
 ├── src/
 │   ├── config.py                           # AppConfig immutable environment & runtime settings
@@ -79,6 +94,7 @@ AI-Teaching-Assistant-Web/
 │   └── utils/
 │       └── ip_resolver.py                  # ClientIPResolver (Cloudflare/Render/Local header priority)
 ├── tests/                                  # 10 pytest modules (52 automated tests, 100% passing)
+├── TESTING.md                              # Dedicated root Testing Plan & Quick QA Verification Guide
 ├── .env.example                            # Environment configuration template (no Gemini key required!)
 ├── Procfile                                # Render / PaaS start command
 ├── render.yaml                             # Render Blueprint deployment spec
@@ -89,9 +105,9 @@ AI-Teaching-Assistant-Web/
 1. [Technical Tools Report & Real-Life Benchmarks (`docs/01_tools_report.md`)](docs/01_tools_report.md) — **To-Do #3**
 2. [Statement of Work (`docs/02_SoW.md`)](docs/02_SoW.md) — **To-Do #4**
 3. [Software Requirements Specification (`docs/03_SRS.md`)](docs/03_SRS.md) — **To-Do #5**
-4. [Main Use Cases — Happy & Edge Cases (`docs/04_use_cases.md`)](docs/04_use_cases.md) — **To-Do #6**
+4. [Main Use Cases & Use Case Diagram (`docs/04_use_cases.md`)](docs/04_use_cases.md) — **To-Do #6**
 5. [Architecture, Low-Level Class Diagram & Sequence Diagrams (`docs/05_architecture_and_diagrams.md`)](docs/05_architecture_and_diagrams.md) — **To-Do #7 & #8**
-6. [Testing Strategy Mapped to Classes (`docs/06_testing_strategy.md`)](docs/06_testing_strategy.md) — **To-Do #9**
+6. [Standalone Testing Guide (`TESTING.md`)](TESTING.md) & [Full Testing Strategy, E2E Matrix & Pytest Report (`docs/06_testing_strategy.md`)](docs/06_testing_strategy.md) — **To-Do #9**
 7. [Conclusion, Real-Life Outcomes & Reflection (`docs/07_conclusion.md`)](docs/07_conclusion.md) — **To-Do #12**
 
 ---

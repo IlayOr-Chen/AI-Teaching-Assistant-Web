@@ -87,6 +87,12 @@ flowchart TB
     GemCli --> GeminiAPI
 ```
 
+### Intentional KISS Design Decisions & Backwards-Compatible Contracts
+
+* **Single-File FastAPI Factory (`src/main.py`):** All REST endpoints are intentionally registered inside `create_app()` in a single thin HTTP controller file, delegating 100% of business logic to the 9 cohesive OOP classes in `src/services/`. This preserves zero-indirection KISS readability for our 10-minute classroom demo while maintaining strict 4-tier separation (ready to split into `APIRouter` modules if scaled to multi-course production).
+* **Test-Only `AppConfig` Attributes (`lecturer_access_code`, `gemini_api_key`):** Retained on `AppConfig` strictly for programmatic unit-test injection; neither variable is loaded from `.env` in `AppConfig.from_env()`, preserving our pure BYOK model and disabled public lecturer self-registration (`403`).
+* **Stable Backwards-Compatible Method Names (`generate_rotating_qr_token`, `submit_homework_pdf`, `validate_and_extract_pdf_text`):** Method identifiers were deliberately kept stable across our real-world pivots (Rotating QR -> Static Session QR, PDF-only -> Multi-format/GitHub) to maintain 100% compatibility with automated contract tests and callers.
+
 ---
 
 ## 2. Low-Level Class Diagram — 100% Matched to `src/` (To-Do #8)

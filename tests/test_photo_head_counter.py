@@ -169,7 +169,7 @@ def test_confidence_indicator_green_orange_red_thresholds() -> None:
     assert red_zero["status_color"] == "RED"
 
 
-def test_real_yolo_headcount_on_uploaded_photo_persistence_and_reset(
+def test_yolo_headcount_pipeline_persistence_and_reset(
     tmp_path: Path,
 ) -> None:
     """
