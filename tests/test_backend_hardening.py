@@ -91,7 +91,7 @@ def _register_lecturer(client: TestClient) -> None:
     assert res.status_code == 200
 
 
-def test_qr_token_grace_window_keeps_rotated_token_usable_briefly() -> None:
+def test_static_session_qr_token_stays_valid_while_open_and_rejects_after_close() -> None:
     """
     Purpose:
         Verify that the static session QR token is a short URL-safe code (16 chars),

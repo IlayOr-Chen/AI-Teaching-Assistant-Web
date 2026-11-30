@@ -22,11 +22,11 @@ from src.services.comment_service import CommentService
 from src.services.poll_service import PollService
 
 
-def test_poll_service_lifecycle_voting_percentages_and_single_vote_enforcement() -> None:
+def test_poll_service_lifecycle_percentages_and_mutable_voting() -> None:
     """
     Purpose:
         Verify `PollService` creation validation, live percentage calculations,
-        single-vote-per-student enforcement, and open/close voting controls.
+        mutable voting (cast, switch option, cancel/unvote), and open/close voting controls.
     Inputs:
         None.
     Outputs:

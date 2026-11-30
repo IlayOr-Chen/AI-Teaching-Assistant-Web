@@ -356,6 +356,20 @@ def test_auth_and_roster_http_endpoints_integration() -> None:
     assert import_payload["total_imported"] == 104
     assert import_payload["unassigned_group_count"] == 2
 
+    # 6b. Uploading an unsupported .csv file to /api/roster/import returns HTTP 400 with clear guidance
+    csv_res = client.post(
+        "/api/roster/import",
+        files={
+            "file": (
+                "roster.csv",
+                b"first_name,last_name,email\nGuy,Aviv,guygg197@gmail.com\n",
+                "text/csv",
+            )
+        },
+    )
+    assert csv_res.status_code == 400
+    assert "Excel (.xlsx)" in csv_res.json()["detail"]
+
     # 7. Query imported students via GET /api/roster/students
     list_res = client.get("/api/roster/students", params={"q": "avidorliel"})
     assert list_res.status_code == 200
