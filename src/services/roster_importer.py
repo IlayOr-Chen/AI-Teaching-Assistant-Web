@@ -28,9 +28,9 @@ from src.repository.firebase_repository import FirebaseRepository
 class RosterImporter:
     """
     Purpose:
-        Parses student participant Excel files (specifically supporting the Hebrew
-        Moodle/Course format in `/assets/courseid_130158_participants.xlsx` as well
-        as English headers) and persists student records under `/students` in Firebase RTDB.
+        Parses student participant Excel files (supporting Hebrew Moodle/LMS
+        headers as in `assets/sample_roster.xlsx` as well as English headers)
+        and persists student records under `/students` in Firebase RTDB.
     Inputs:
         repository (FirebaseRepository): Firebase RTDB repository for `/students`.
     Outputs:
@@ -62,7 +62,7 @@ class RosterImporter:
         Inputs:
             email (str): Student email address.
         Outputs:
-            str: Sanitized student ID (e.g., `stu_guygg197_gmail_com`).
+            str: Sanitized student ID (e.g., `stu_daniel_cohen_example_com`).
         """
         normalized = email.strip().lower()
         slug = re.sub(r"[^a-z0-9]+", "_", normalized).strip("_")
@@ -353,8 +353,8 @@ class RosterImporter:
     def ensure_roster_seeded(self, default_asset_path: str | Path) -> dict[str, Any]:
         """
         Purpose:
-            Automatically load and seed the Hebrew student roster from
-            `assets/courseid_130158_participants.xlsx` into Firebase RTDB (`/students`)
+            Automatically load and seed the sample student roster from
+            `assets/sample_roster.xlsx` into Firebase RTDB (`/students`)
             on server startup if `/students` is currently empty.
         Inputs:
             default_asset_path (str | Path): Path to the bundled course `.xlsx` file.

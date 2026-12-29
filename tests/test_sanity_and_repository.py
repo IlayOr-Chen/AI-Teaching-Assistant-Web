@@ -37,7 +37,7 @@ def test_required_course_assets_exist() -> None:
     assets_dir = PROJECT_ROOT / "assets"
     assert assets_dir.is_dir(), "Expected /assets directory to exist."
 
-    excel_file = assets_dir / "courseid_130158_participants.xlsx"
+    excel_file = assets_dir / "sample_roster.xlsx"
     assert excel_file.is_file() and excel_file.stat().st_size > 0
 
 
@@ -81,8 +81,8 @@ def test_firebase_repository_in_memory_crud_and_isolation() -> None:
 
     # 2. Set creates nested hierarchy and returns deep copy
     student_payload = {
-        "full_name": "Guy Aviv",
-        "email": "guygg197@gmail.com",
+        "full_name": "Daniel Cohen",
+        "email": "daniel.cohen@example.com",
         "group": "3.0",
     }
     repo.set("/students/stu_001", student_payload)

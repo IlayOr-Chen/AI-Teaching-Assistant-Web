@@ -551,14 +551,14 @@ def test_reset_device_cooldowns_immediately_unblocks_cookie_holder() -> None:
         {
             "stu_1": {
                 "student_id": "stu_1",
-                "full_name": "גיא אביב",
-                "email": "guygg197@gmail.com",
+                "full_name": "דניאל כהן",
+                "email": "daniel.cohen@example.com",
                 "group": "3",
             },
             "stu_2": {
                 "student_id": "stu_2",
-                "full_name": "ליאל אבידור",
-                "email": "avidorliel@gmail.com",
+                "full_name": "נועה לוי",
+                "email": "noa.levi@example.com",
                 "group": "1",
             },
         },

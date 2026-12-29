@@ -91,7 +91,7 @@ def resolve_public_origin(request: Request, config: AppConfig) -> str:
 DEFAULT_ROSTER_ASSET = (
     Path(__file__).resolve().parent.parent
     / "assets"
-    / "courseid_130158_participants.xlsx"
+    / "sample_roster.xlsx"
 )
 
 
@@ -411,8 +411,8 @@ def create_app(
     fastapi_app.state.video_summarizer = video_summarizer
     fastapi_app.state.homework_reviewer = homework_reviewer
 
-    # Seed the fixed lecturer account (adminL@gmail.com / 12345) and auto-load the
-    # 104-student Hebrew course roster from assets/courseid_130158_participants.xlsx if empty
+    # Seed the default lecturer account (adminL@gmail.com / 12345) and auto-load the
+    # bundled sample roster from assets/sample_roster.xlsx if /students is empty
     try:
         auth_service.seed_default_lecturer()
         roster_importer.ensure_roster_seeded(DEFAULT_ROSTER_ASSET)
@@ -642,7 +642,7 @@ def create_app(
         """
         Purpose:
             Lecturer-protected endpoint to import the class roster from an uploaded
-            `.xlsx` file (or from `/assets/courseid_130158_participants.xlsx` when
+            `.xlsx` file (or from `/assets/sample_roster.xlsx` when
             `use_default_asset=true`) into Firebase RTDB `/students`.
         Inputs:
             request (Request): Incoming FastAPI request (must carry valid Lecturer token).
