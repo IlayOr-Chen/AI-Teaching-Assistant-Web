@@ -1,7 +1,7 @@
-# Technical Tools Report & Real-Life Empirical Benchmarks (To-Do #3)
+# Technical Tools Report & Empirical Benchmarks
 
-> **Project:** Web-Based AI Teaching Assistant (Ex2: Vibe Coding & Deep Designing)  
-> **Team:** Ilay (`IlayOr-Chen`) & Roie (`RoieBenyamin`)
+> **Project:** Web-Based AI Teaching Assistant  
+> **Authors:** Ilay Or-Chen (`IlayOr-Chen`) & Roie Benyamin (`RoieBenyamin`)
 
 ---
 
@@ -9,7 +9,7 @@
 
 Before and during implementation of the Web-Based AI Teaching Assistant, we empirically tested candidate technologies across every architectural tier against four engineering criteria:
 1. **KISS & Deep OOD Modularity:** Clean separation of concerns in a single-server architecture with zero bloated frontend build pipelines.
-2. **10-Minute Live Classroom Demo Reliability:** Sub-second responsiveness on student smartphones and the lecturer's projector screen over Cloudflare Tunnel or Render HTTPS.
+2. **Live Classroom Reliability:** Sub-second responsiveness on student smartphones and the lecturer's projector screen over Cloudflare Tunnel or Render HTTPS.
 3. **Real-Life Empirical Validation on Course Data:** Benchmarked directly on the real 104-student Hebrew course Excel roster, real university lecture-hall photos, real 45–90 minute YouTube lectures, and Zoom's AI Companion auto-summary baseline.
 4. **Deterministic Automated Testing (`pytest`):** Full unit and integration testability inside a local `./venv` (`52/52` passing tests) with zero production Firebase side effects.
 
@@ -38,19 +38,19 @@ Before and during implementation of the Web-Based AI Teaching Assistant, we empi
 
 ---
 
-## 3. Real-Life Benchmark 1 — Excel Class Roster Import (`courseid_130158_participants.xlsx`)
+## 3. Empirical Benchmark 1 — Excel Class Roster Import (`assets/sample_roster.xlsx`)
 
 ### 3.1 Library Selection
 * **`openpyxl` (Selected):** Pure-Python `.xlsx` reader/writer with exact cell-type inspection, UTF-8 Hebrew support, and zero C-compiler overhead on Python 3.15.
 * **`pandas` (Rejected):** Heavy ~100 MB dependency footprint for a 104-row table with implicit float/NaN type-coercion pitfalls.
 
-### 3.2 Real-Life Test Results on `assets/courseid_130158_participants.xlsx`
+### 3.2 Test Results on `assets/sample_roster.xlsx`
 | Metric / Edge Case Inspected | Empirical Result | How `RosterImporter` Handles It |
 | :--- | :--- | :--- |
-| **Worksheet Dimensions** | `9,846 bytes` · `105` total rows (`1` Hebrew header row + `104` students) | Parsed in `< 20 ms` via `openpyxl.load_workbook(..., data_only=True)` and auto-seeded on startup if `/students` is empty. |
-| **Hebrew Column Headers (No ID#)** | `('שם פרטי', 'שם משפחה', 'דוא"ל', 'קבוצות')` | `_resolve_column_indices()` maps Hebrew and English headers, concatenating `שם פרטי` + `שם משפחה` into `full_name` (e.g., `גיא אביב`). Respects privacy constraint: zero student ID numbers required. |
+| **Worksheet Dimensions** | `105` total rows (`1` Hebrew header row + `104` students) | Parsed in `< 20 ms` via `openpyxl.load_workbook(..., data_only=True)` and auto-seeded on startup if `/students` is empty. |
+| **Hebrew Column Headers (No ID#)** | `('שם פרטי', 'שם משפחה', 'דוא"ל', 'קבוצות')` | `_resolve_column_indices()` maps Hebrew and English headers, concatenating `שם פרטי` + `שם משפחה` into `full_name` (e.g., `דניאל כהן`). Respects privacy constraint: zero student ID numbers required. |
 | **Float Group Numbers (`3.0`)** | `102` rows store group numbers as IEEE-754 floats (e.g., `3.0`) | `normalize_group(3.0)` checks `float.is_integer()` and converts `3.0` -> `"3"`. |
-| **Empty / `NaN` Group Cells** | **Exactly `2` rows** have empty `קבוצות`: Row 21 (`בועז בן משה`) & Row 75 (`נדב סודרי`) | `normalize_group()` converts `None`, `float('nan')`, and `"NaN"` to `""` (`Unassigned` in UI/exports) with **0 crashes**, reporting `total_imported: 104, unassigned_group_count: 2`. |
+| **Empty / `NaN` Group Cells** | **Exactly `2` rows** have empty `קבוצות` cells | `normalize_group()` converts `None`, `float('nan')`, and `"NaN"` to `""` (`Unassigned` in UI/exports) with **0 crashes**, reporting `total_imported: 104, unassigned_group_count: 2`. |
 
 ---
 
@@ -100,7 +100,7 @@ During classroom tests, fast-rotating JWT QR codes produced dense high-version Q
 
 ### 6.1 Baseline Comparison vs. Zoom AI Companion Auto-Summary
 Inspection of a real 93-minute Zoom AI Companion lecture summary (`28` paragraphs / `695` words) revealed three major shortcomings:
-1. **ASR Name Hallucinations:** The lecturer's Hebrew name (`בועז`) was mistranscribed inconsistently as `"Bez"`, `"בז"`, and `"בעז"`.
+1. **ASR Name Hallucinations:** Hebrew speaker names were mistranscribed inconsistently across paragraphs.
 2. **Repetitive Prose Walls:** The same assignment overview was repeated three times across *Quick recap*, *Next steps*, and *Summary* without structured definitions or self-check questions.
 3. **Zero Lecturer Delivery Insights:** Provided no feedback on speaking pace, clarity, or audio quality.
 

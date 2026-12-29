@@ -1,13 +1,13 @@
-# Conclusion, Real-Life Outcomes & Reflection (To-Do #12)
+# Conclusion, Outcomes & Architectural Reflection
 
-> **Project:** Web-Based AI Teaching Assistant (Ex2: Vibe Coding & Deep Designing)  
-> **Team:** Ilay (`IlayOr-Chen`) & Roie (`RoieBenyamin`)
+> **Project:** Web-Based AI Teaching Assistant  
+> **Authors:** Ilay Or-Chen (`IlayOr-Chen`) & Roie Benyamin (`RoieBenyamin`)
 
 ---
 
 ## 1. Summary of Engineering Results
 
-We designed, implemented, verified, and end-to-end tested a complete, self-contained **Web-Based AI Teaching Assistant** engineered for a reliable **10-minute live classroom demo** using strict **KISS** and **Deep Object-Oriented Design (OOP/OOD)** principles:
+We designed, implemented, verified, and end-to-end tested a self-contained **Web-Based AI Teaching Assistant** built with strict **KISS** and **Object-Oriented Design (OOP/OOD)** principles:
 
 * **100% Architecture-to-Code Parity:** All **13 OOP classes** in `src/` match our Low-Level Class Diagram and Testing Strategy 1-to-1, verified continuously via Python `inspect` assertions in [tests/test_architecture_and_edge_cases.py](../tests/test_architecture_and_edge_cases.py), with **0 missing `Purpose/Inputs/Outputs` docstrings**.
 * **52/52 Passing Automated `pytest` Suite (`100%`):** Every unit, integration, boundary, and regression test passes deterministically inside `./venv` using `InMemoryFirebaseAdapter` with zero live Firebase RTDB pollution.
@@ -32,12 +32,12 @@ We designed, implemented, verified, and end-to-end tested a complete, self-conta
 
 ---
 
-## 3. Reflection: "Vibe Coding" vs. "Deep Designing (Find & Compose)"
+## 3. Architectural Reflection: Upfront Design vs. Iterative Field Testing
 
-Building this project highlighted how **Deep Designing** and **Vibe Coding** complement each other:
-* **Where Deep Designing Won:** Upfront 4-tier OOP boundaries (`Repository` / `Services` / `FastAPI` / `Static ES Modules`), `InMemoryFirebaseAdapter`, and strict `Purpose/Inputs/Outputs` contracts made it effortless to pivot major subsystems (External IP -> Haversine GPS, Rotating QR -> Static Session QR, MP4 Files API -> YouTube Transcript + Low-FPS) without breaking unrelated modules or losing test confidence.
-* **Where Vibe Coding & Rapid Empirical Testing Won:** Testing every feature live on real smartphones over Cloudflare Tunnel, real Hebrew Excel files, real lecture hall photos, and live Gemini API keys surfaced real-world failure modes (Windows PowerShell venv activation, `NaN` Excel groups, `content_layers` 400 rejection, `503` demand spikes, legacy Firebase records missing embedded `assignment_id`) far faster than paper design alone.
-* **Key Lesson ("Find & Compose"):** Composing proven, focused libraries (`FastAPI`, `Leaflet.js`, `Ultralytics YOLOv8n`, `youtube-transcript-api`, `google-genai`, `openpyxl`, `pypdf`) behind clean OOP facades delivered a production-grade classroom demo with minimal custom boilerplate.
+Building this platform highlighted how upfront OOD architecture and rapid field testing complement each other:
+* **Where Upfront Design Won:** Clear 4-tier OOP boundaries (`Repository` / `Services` / `FastAPI` / `Static ES Modules`), `InMemoryFirebaseAdapter`, and strict `Purpose/Inputs/Outputs` contracts made it straightforward to pivot major subsystems (External IP -> Haversine GPS, Rotating QR -> Static Session QR, MP4 Files API -> YouTube Transcript + Low-FPS) without breaking unrelated modules or losing test confidence.
+* **Where Rapid Field Testing Won:** Testing every flow live on real smartphones over Cloudflare Tunnel, real Hebrew Excel files, classroom photos, and live Gemini API keys surfaced real-world failure modes (Windows PowerShell venv activation, `NaN` Excel groups, `content_layers` 400 rejection, `503` demand spikes, legacy Firebase records missing embedded `assignment_id`) far faster than paper design alone.
+* **Key Lesson ("Find & Compose"):** Composing focused, well-tested libraries (`FastAPI`, `Leaflet.js`, `Ultralytics YOLOv8n`, `youtube-transcript-api`, `google-genai`, `openpyxl`, `pypdf`) behind clean OOP facades delivered a reliable platform with minimal custom boilerplate.
 
 ---
 
