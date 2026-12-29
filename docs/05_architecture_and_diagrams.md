@@ -1,11 +1,11 @@
-# Software Architecture, Low-Level Class Diagram & Sequence Diagrams (To-Do #7 & #8)
+# Software Architecture, Low-Level Class Diagram & Sequence Diagrams
 
-> **Project:** Web-Based AI Teaching Assistant (Ex2: Vibe Coding & Deep Designing)  
-> **Team:** Ilay (`IlayOr-Chen`) & Roie (`RoieBenyamin`)
+> **Project:** Web-Based AI Teaching Assistant  
+> **Authors:** Ilay Or-Chen (`IlayOr-Chen`) & Roie Benyamin (`RoieBenyamin`)
 
 ---
 
-## 1. Main Software Components & 4-Tier Architecture (To-Do #7)
+## 1. Main Software Components & 4-Tier Architecture
 
 The platform follows a single-server, 4-tier **Object-Oriented Architecture (KISS + Deep OOD)** separating presentation, HTTP routing, domain business logic, and cloud/AI persistence:
 
@@ -89,13 +89,13 @@ flowchart TB
 
 ### Intentional KISS Design Decisions & Backwards-Compatible Contracts
 
-* **Single-File FastAPI Factory (`src/main.py`):** All REST endpoints are intentionally registered inside `create_app()` in a single thin HTTP controller file, delegating 100% of business logic to the 9 cohesive OOP classes in `src/services/`. This preserves zero-indirection KISS readability for our 10-minute classroom demo while maintaining strict 4-tier separation (ready to split into `APIRouter` modules if scaled to multi-course production).
+* **Single-File FastAPI Factory (`src/main.py`):** All REST endpoints are intentionally registered inside `create_app()` in a single thin HTTP controller file, delegating 100% of business logic to the 9 cohesive OOP classes in `src/services/`. This keeps routing transparent while maintaining strict 4-tier separation (ready to split into `APIRouter` modules if scaled to multi-course production).
 * **Test-Only `AppConfig` Attributes (`lecturer_access_code`, `gemini_api_key`):** Retained on `AppConfig` strictly for programmatic unit-test injection; neither variable is loaded from `.env` in `AppConfig.from_env()`, preserving our pure BYOK model and disabled public lecturer self-registration (`403`).
 * **Stable Backwards-Compatible Method Names (`generate_rotating_qr_token`, `submit_homework_pdf`, `validate_and_extract_pdf_text`):** Method identifiers were deliberately kept stable across our real-world pivots (Rotating QR -> Static Session QR, PDF-only -> Multi-format/GitHub) to maintain 100% compatibility with automated contract tests and callers.
 
 ---
 
-## 2. Low-Level Class Diagram — 100% Matched to `src/` (To-Do #8)
+## 2. Low-Level Class Diagram — 100% Matched to `src/`
 
 Every class, attribute, method, and relationship below corresponds 1-to-1 with the **13 Python classes** in `src/` and is verified automatically by `tests/test_architecture_and_edge_cases.py`:
 
@@ -312,7 +312,7 @@ classDiagram
 
 ---
 
-## 3. Sequence Diagrams (To-Do #8)
+## 3. Sequence Diagrams
 
 ### 3.1 Smart Attendance (Static Session QR + Leaflet/Haversine GPS Geofencing + 15-Min Cooldown + Local YOLO)
 

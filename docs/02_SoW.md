@@ -1,13 +1,12 @@
-# Statement of Work (SoW) — Web-Based AI Teaching Assistant (To-Do #4)
+# Statement of Work (SoW) — Web-Based AI Teaching Assistant
 
-> **Course:** Introduction to Software Engineering (OOP / OOD) — **Ex2: Vibe Coding & Deep Designing**, Ariel University  
-> **Team:** Ilay (`IlayOr-Chen`) & Roie (`RoieBenyamin`)
+> **Authors:** Ilay Or-Chen (`IlayOr-Chen`) & Roie Benyamin (`RoieBenyamin`)
 
 ---
 
 ## 1. Project Objectives
 
-The objective of this project is to design, implement, verify, and demonstrate a self-contained, single-server, mobile-first **Web-Based AI Teaching Assistant** built according to **KISS (Keep It Simple, Stupid)** and **Deep Object-Oriented Design (OOP/OOD)** principles for a **10-minute live classroom demo**.
+The objective of this project is to design, implement, and verify a self-contained, single-server, mobile-first **Web-Based AI Teaching Assistant** built according to **KISS** and **Object-Oriented Design (OOP/OOD)** principles for live university lectures.
 
 The platform addresses four core university classroom needs:
 1. **Fraud-Resistant, Frictionless Smart Attendance:** Replace slow manual roll calls with multi-lesson attendance sessions protected by a static session QR code, interactive Leaflet/OSM Haversine GPS geofencing (`30m`/`50m`/`100m`), a 15-minute device cooldown (with one-click lecturer reset), local Ultralytics YOLOv8n physical headcount verification, Student Attendance History, and CSV/Excel exports.
@@ -22,7 +21,7 @@ The platform addresses four core university classroom needs:
 ### 2.1 In-Scope Deliverables
 | Feature / Area | Implemented Scope |
 | :--- | :--- |
-| **Role-Based Auth & Roster** | Restricted Lecturer login configured via `.env` (`adminL@gmail.com` / `12345`, case-insensitive email, PBKDF2-HMAC-SHA256 `200,000` iterations, HTTP-only JWT cookie; public lecturer self-registration disabled with `403`). Frictionless Student roster login by email/name (**no student ID#**). Automatic startup seeding + one-click Excel sync of the 104-student Hebrew course roster (`courseid_130158_participants.xlsx`, safely handling 2 empty/NaN group cells). |
+| **Role-Based Auth & Roster** | Restricted Lecturer login configured via `.env` (`adminL@gmail.com` / `12345`, case-insensitive email, PBKDF2-HMAC-SHA256 `200,000` iterations, HTTP-only JWT cookie; public lecturer self-registration disabled with `403`). Frictionless Student roster login by email/name (**no student ID#**). Automatic startup seeding + one-click Excel sync of the 104-student Hebrew course roster (`assets/sample_roster.xlsx`, safely handling 2 empty/NaN group cells). |
 | **Feature 1 — Smart Attendance (Main)** | Multi-lesson session switcher/creator, clean 16-char static session QR with centered Projector Mode, interactive Leaflet.js + OSM GPS Geofence Map (`30m`/`50m`/`100m` pills + Haversine check + live toggle), 15-min signed cookie + Firebase RTDB cooldown with one-click reset, local YOLOv8n (`imgsz=1280`) headcount with persisted annotated photo (`Reset YOLO`) & **GREEN / ORANGE / RED** indicator, manual overrides, Student **My Attendance History**, and UTF-8-BOM `.csv` / `.xlsx` exports. |
 | **Feature 2 — Comments & Suggestions** | Persistent Firebase RTDB `/comments` supporting `Public (Everyone)` vs. `Private (Lecturer Only)` visibility isolation, `With Name` vs. `Anonymous` identity masking, `Lesson 1..N` / `General` scope tags & filter, and chronological threaded replies. |
 | **Feature 3 — On-the-Spot KISS Polls** | Instant multiple-choice poll creation (`2..8` options), live open/close controls, animated percentage bars, and mutable student voting (cast, switch option, or click selected option again to unvote). |
@@ -56,7 +55,7 @@ The platform addresses four core university classroom needs:
 
 ## 4. Acceptance Criteria
 
-* **AC-1 (Roster & Restricted Auth):** `courseid_130158_participants.xlsx` auto-seeds all `104` students with `0` crashes on the `2` unassigned group rows; public lecturer registration returns `403 Forbidden`; all lecturer-only endpoints reject anonymous (`401`) and student (`403`) callers.
+* **AC-1 (Roster & Restricted Auth):** `assets/sample_roster.xlsx` auto-seeds all `104` students with `0` crashes on the `2` unassigned group rows; public lecturer registration returns `403 Forbidden`; all lecturer-only endpoints reject anonymous (`401`) and student (`403`) callers.
 * **AC-2 (Smart Attendance & YOLO):** Static session QR is valid while `LIVE` and rejected immediately after close; Haversine GPS geofencing enforces `30m`/`50m`/`100m` radii (with live toggle fallback); 15-min cooldown blocks repeat same-device check-ins until expired or reset; local YOLOv8n detects physical students, persists the annotated JPEG per lesson, supports **Reset YOLO**, and reports `GREEN`/`ORANGE`/`RED`; Student Portal displays per-lesson **My Attendance History**.
 * **AC-3 (Comments & Live Polls):** Private comments are invisible to other students (`403` on peer replies); anonymous comments serialize as `"Anonymous Student"`; polls support mutable vote casting, switching, and unvoting (`cast`/`switched`/`removed`) with live percentages.
 * **AC-4 (YouTube Video AI & Clear Key):** Public YouTube URLs are canonicalized, titled via oEmbed, and summarized via `youtube-transcript-api` -> `VideoMetadata(fps=0.1)` fallback with rich academic sections, Copy Markdown, and Delete; **Clear Key** genuinely clears `/settings/gemini` (`has_key=False`) without `.env` fallback.

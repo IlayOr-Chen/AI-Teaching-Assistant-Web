@@ -179,7 +179,7 @@ function renderOverviewTab(container, ctx) {
         mount(importHost, [
             count === 0
                 ? el('div', { class: 'banner warn' }, [el('span', { html: icon('alert') }), el('span', {}, 'No students yet. Import the course roster so students can check in by name.')])
-                : el('p', { class: 'muted' }, `${count} students are loaded from assets/courseid_130158_participants.xlsx. Re-importing updates the roster.`),
+                : el('p', { class: 'muted' }, `${count} students are loaded from assets/sample_roster.xlsx. Re-importing updates the roster.`),
             el('div', { class: 'row' }, [bundledBtn, uploadBtn, fileInput]),
             el('p', { class: 'faint' }, 'Expected columns: שם פרטי, שם משפחה, דוא"ל, קבוצות (empty group cells are fine).'),
         ]);
@@ -1078,7 +1078,7 @@ function renderRosterAndHeadcountTab(container, ctx) {
     const syncRosterBtn = button('Sync from Course Excel', { cls: 'sm', iconName: 'refresh' });
     syncRosterBtn.addEventListener('click', () => withLoading(syncRosterBtn, async () => {
         const result = await api.post('/api/roster/import?use_default_asset=true');
-        toast(`Synced ${result.total_imported} students from courseid_130158_participants.xlsx.`, 'success');
+        toast(`Synced ${result.total_imported} students from sample_roster.xlsx.`, 'success');
         await loadLessonReport(activeLessonId);
     }));
 

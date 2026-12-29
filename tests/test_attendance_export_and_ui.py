@@ -4,7 +4,7 @@ Purpose:
     CSV/Excel (`.xlsx`) export endpoints, manual attendance toggle persistence,
     and YOLO GREEN/ORANGE/RED visual confidence display wiring.
 Inputs:
-    In-memory `FirebaseRepository`, real `/assets/courseid_130158_participants.xlsx`,
+    In-memory `FirebaseRepository`, bundled `assets/sample_roster.xlsx`,
     and FastAPI `TestClient`.
 Outputs:
     Deterministic pytest assertions verifying CSV/XLSX spreadsheet generation and UI wiring.
@@ -68,12 +68,12 @@ def test_attendance_csv_export_utf8_bom_and_hebrew_roster() -> None:
         None.
     """
     client = _setup_authenticated_lecturer_client()
-    guy_id = RosterImporter.email_to_student_id("guygg197@gmail.com")
+    daniel_id = RosterImporter.email_to_student_id("daniel.cohen@example.com")
 
-    # Toggle Guy Aviv to present manually
+    # Toggle Daniel Cohen to present manually
     manual_res = client.post(
         "/api/attendance/sessions/lesson_1/manual",
-        json={"student_id": guy_id, "status": "present"},
+        json={"student_id": daniel_id, "status": "present"},
     )
     assert manual_res.status_code == 200
 
@@ -102,12 +102,12 @@ def test_attendance_csv_export_utf8_bom_and_hebrew_roster() -> None:
         "Geofence Status",
     ]
 
-    guy_row = next(r for r in rows[1:] if r[0] == guy_id)
-    assert guy_row[1] == "גיא אביב"
-    assert guy_row[5] == "present"
-    assert guy_row[6] == "manual"
-    assert "UTC" in guy_row[7]
-    assert guy_row[9] == "manual"
+    daniel_row = next(r for r in rows[1:] if r[0] == daniel_id)
+    assert daniel_row[1] == "דניאל כהן"
+    assert daniel_row[5] == "present"
+    assert daniel_row[6] == "manual"
+    assert "UTC" in daniel_row[7]
+    assert daniel_row[9] == "manual"
 
 
 def test_attendance_xlsx_export_valid_workbook_and_format_validation() -> None:
@@ -122,11 +122,11 @@ def test_attendance_xlsx_export_valid_workbook_and_format_validation() -> None:
         None.
     """
     client = _setup_authenticated_lecturer_client()
-    boaz_id = RosterImporter.email_to_student_id("benmo@ariel.ac.il")
+    tomer_id = RosterImporter.email_to_student_id("tomer.mizrahi@example.com")
 
     client.post(
         "/api/attendance/sessions/lesson_2/manual",
-        json={"student_id": boaz_id, "status": "present"},
+        json={"student_id": tomer_id, "status": "present"},
     )
 
     xlsx_res = client.get("/api/attendance/sessions/lesson_2/export?format=xlsx")
@@ -143,10 +143,10 @@ def test_attendance_xlsx_export_valid_workbook_and_format_validation() -> None:
     ws = wb.active
     sheet_rows = list(ws.iter_rows(values_only=True))
     assert len(sheet_rows) == 105
-    boaz_row = next(r for r in sheet_rows[1:] if r[0] == boaz_id)
-    assert boaz_row[1] == "בועז בן משה"
-    assert boaz_row[3] == "Unassigned"
-    assert boaz_row[5] == "present"
+    tomer_row = next(r for r in sheet_rows[1:] if r[0] == tomer_id)
+    assert tomer_row[1] == "תומר מזרחי"
+    assert tomer_row[3] == "Unassigned"
+    assert tomer_row[5] == "present"
 
     # Unsupported format must return 400 Bad Request
     bad_fmt = client.get("/api/attendance/sessions/lesson_2/export?format=pdf")
@@ -172,7 +172,7 @@ def test_export_endpoint_requires_lecturer_role() -> None:
 
     stu_client = TestClient(client.app)
     stu_login = stu_client.post(
-        "/api/auth/student/login", json={"email": "guygg197@gmail.com"}
+        "/api/auth/student/login", json={"email": "daniel.cohen@example.com"}
     )
     assert stu_login.status_code == 200
     assert (

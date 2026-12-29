@@ -1,7 +1,7 @@
-# Main Use Cases & Client Stories (Happy Cases & Edge Cases — To-Do #6)
+# Main Use Cases & Client Stories (Happy Cases & Edge Cases)
 
-> **Project:** Web-Based AI Teaching Assistant (Ex2: Vibe Coding & Deep Designing)  
-> **Team:** Ilay (`IlayOr-Chen`) & Roie (`RoieBenyamin`)
+> **Project:** Web-Based AI Teaching Assistant  
+> **Authors:** Ilay Or-Chen (`IlayOr-Chen`) & Roie Benyamin (`RoieBenyamin`)
 
 ---
 
@@ -53,10 +53,10 @@ flowchart LR
 
 ### Happy Case
 1. Lecturer navigates to `/#/lecturer` and signs in with `adminL@gmail.com` (or `adminl@gmail.com`) and password `12345`.
-2. On startup (or when clicking **"Sync from Course Excel"** on the **Overview** tab), `RosterImporter` parses `assets/courseid_130158_participants.xlsx` (`שם פרטי`, `שם משפחה`, `דוא"ל`, `קבוצות`), normalizes float group values (`3.0` -> `"3"`), and persists all `104` students under `/students` without requiring student ID numbers.
+2. On startup (or when clicking **"Sync from Course Excel"** on the **Overview** tab), `RosterImporter` parses `assets/sample_roster.xlsx` (`שם פרטי`, `שם משפחה`, `דוא"ל`, `קבוצות`), normalizes float group values (`3.0` -> `"3"`), and persists all `104` students under `/students` without requiring student ID numbers.
 
 ### Edge Cases
-* **EC-01.1 (Empty / `NaN` Group Cells):** Rows 21 (`בועז בן משה`) and 75 (`נדב סודרי`) have empty `קבוצות` cells. `RosterImporter.normalize_group()` converts them safely to `""` (`Unassigned`) with zero crashes.
+* **EC-01.1 (Empty / `NaN` Group Cells):** Rows with empty `קבוצות` cells are safely normalized by `RosterImporter.normalize_group()` to `""` (`Unassigned`) with zero crashes.
 * **EC-01.2 (Public Self-Registration Blocked):** Any attempt to `POST /api/auth/lecturer/register` returns HTTP `403 Forbidden`, and the UI exposes only Sign In.
 * **EC-01.3 (Role Protection):** Anonymous callers (`401`) and logged-in Students (`403`) are blocked from lecturer roster, export, and session-control endpoints.
 

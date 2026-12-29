@@ -2,9 +2,9 @@
 Purpose:
     Unit and integration tests for `AuthService` (Lecturer & Student role-based
     authentication, PBKDF2 hashing, JWT cookies) and `RosterImporter` (parsing
-    `/assets/courseid_130158_participants.xlsx` into Firebase RTDB, handling NaN/empty groups).
+    `assets/sample_roster.xlsx` into Firebase RTDB, handling NaN/empty groups).
 Inputs:
-    In-memory `FirebaseRepository` instances and the real `/assets/courseid_130158_participants.xlsx` file.
+    In-memory `FirebaseRepository` instances and the bundled `assets/sample_roster.xlsx` file.
 Outputs:
     Deterministic pytest assertions verifying happy paths and edge cases for Issue #2.
 """
@@ -25,7 +25,7 @@ from src.services.auth_service import AuthService
 from src.services.roster_importer import RosterImporter
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-REAL_ROSTER_XLSX = PROJECT_ROOT / "assets" / "courseid_130158_participants.xlsx"
+SAMPLE_ROSTER_XLSX = PROJECT_ROOT / "assets" / "sample_roster.xlsx"
 
 
 @pytest.fixture()
@@ -88,8 +88,8 @@ def test_lecturer_registration_and_login_happy_and_edge_cases(
     # Edge case 1: Invalid access code rejected with PermissionError
     with pytest.raises(PermissionError, match="Invalid lecturer access code"):
         auth.register_lecturer(
-            full_name="Dr. Boaz",
-            email="boaz@ariel.ac.il",
+            full_name="Dr. Lecturer",
+            email="lecturer@example.com",
             password="securepassword",
             access_code="WRONG-CODE",
         )
@@ -97,8 +97,8 @@ def test_lecturer_registration_and_login_happy_and_edge_cases(
     # Edge case 2: Short password rejected with ValueError
     with pytest.raises(ValueError, match="at least 5 characters"):
         auth.register_lecturer(
-            full_name="Dr. Boaz",
-            email="boaz@ariel.ac.il",
+            full_name="Dr. Lecturer",
+            email="lecturer@example.com",
             password="123",
             access_code="SECRET-LECTURER-2026",
         )
@@ -111,12 +111,12 @@ def test_lecturer_registration_and_login_happy_and_edge_cases(
 
     # Happy case: Valid lecturer registration
     reg_result = auth.register_lecturer(
-        full_name="Dr. Boaz Ben-Moshe",
-        email="Boaz@Ariel.ac.il",
+        full_name="Dr. Alex Morgan",
+        email="Alex.Morgan@Example.com",
         password="StrongPassword2026",
         access_code="SECRET-LECTURER-2026",
     )
-    assert reg_result["user"]["email"] == "boaz@ariel.ac.il"
+    assert reg_result["user"]["email"] == "alex.morgan@example.com"
     assert reg_result["user"]["role"] == "lecturer"
     assert "password_hash" not in reg_result["user"]
 
@@ -128,21 +128,21 @@ def test_lecturer_registration_and_login_happy_and_edge_cases(
     # Edge case 3: Duplicate registration rejected
     with pytest.raises(ValueError, match="already registered"):
         auth.register_lecturer(
-            full_name="Dr. Boaz Ben-Moshe",
-            email="boaz@ariel.ac.il",
+            full_name="Dr. Alex Morgan",
+            email="alex.morgan@example.com",
             password="StrongPassword2026",
             access_code="SECRET-LECTURER-2026",
         )
 
     # Happy case: Lecturer login with registered credentials
-    login_result = auth.login_lecturer("boaz@ariel.ac.il", "StrongPassword2026")
+    login_result = auth.login_lecturer("alex.morgan@example.com", "StrongPassword2026")
     claims = auth.verify_jwt_token(login_result["token"], required_role="lecturer")
-    assert claims["email"] == "boaz@ariel.ac.il"
+    assert claims["email"] == "alex.morgan@example.com"
     assert claims["role"] == "lecturer"
 
     # Edge case 4: Wrong password on login rejected
     with pytest.raises(PermissionError, match="Invalid lecturer email or password"):
-        auth.login_lecturer("boaz@ariel.ac.il", "WrongPassword")
+        auth.login_lecturer("alex.morgan@example.com", "WrongPassword")
 
 
 def test_jwt_expiration_and_role_enforcement(
@@ -184,8 +184,8 @@ def test_real_excel_roster_import_104_students_and_nan_groups(
 ) -> None:
     """
     Purpose:
-        Verify that `RosterImporter` parses the real `/assets/courseid_130158_participants.xlsx`
-        file (104 students, Hebrew headers `שם פרטי`, `שם משפחה`, `דוא"ל`, `קבוצות`),
+        Verify that `RosterImporter` parses `assets/sample_roster.xlsx`
+        (104 students, Hebrew headers `שם פרטי`, `שם משפחה`, `דוא"ל`, `קבוצות`),
         gracefully handles the 2 empty/NaN `קבוצות` rows without crashing, normalizes
         `3.0` to `"3"`, and persists all 104 records in Firebase RTDB `/students`.
     Inputs:
@@ -195,7 +195,7 @@ def test_real_excel_roster_import_104_students_and_nan_groups(
     """
     _, repo, auth, importer = mock_env
 
-    summary = importer.import_from_excel(REAL_ROSTER_XLSX)
+    summary = importer.import_from_excel(SAMPLE_ROSTER_XLSX)
     assert summary["total_imported"] == 104
     assert summary["unassigned_group_count"] == 2
     assert summary["skipped_rows"] == 0
@@ -205,40 +205,40 @@ def test_real_excel_roster_import_104_students_and_nan_groups(
     assert len(stored_students) == 104
 
     # Verify concatenation of 'שם פרטי' + 'שם משפחה' and float group normalization (3.0 -> "3")
-    guy_id = RosterImporter.email_to_student_id("guygg197@gmail.com")
-    guy_record = stored_students[guy_id]
-    assert guy_record["full_name"] == "גיא אביב"
-    assert guy_record["email"] == "guygg197@gmail.com"
-    assert guy_record["group"] == "3"
+    daniel_id = RosterImporter.email_to_student_id("daniel.cohen@example.com")
+    daniel_record = stored_students[daniel_id]
+    assert daniel_record["full_name"] == "דניאל כהן"
+    assert daniel_record["email"] == "daniel.cohen@example.com"
+    assert daniel_record["group"] == "3"
 
-    # Verify the 2 rows with empty 'קבוצות' (Boaz Ben-Moshe & Nadav Sudri) have group == ""
-    boaz_id = RosterImporter.email_to_student_id("benmo@ariel.ac.il")
-    nadav_id = RosterImporter.email_to_student_id("hpcity123@gmail.com")
-    assert stored_students[boaz_id]["full_name"] == "בועז בן משה"
-    assert stored_students[boaz_id]["group"] == ""
-    assert stored_students[nadav_id]["full_name"] == "נדב סודרי"
-    assert stored_students[nadav_id]["group"] == ""
+    # Verify the 2 rows with empty 'קבוצות' have group == ""
+    tomer_id = RosterImporter.email_to_student_id("tomer.mizrahi@example.com")
+    shira_id = RosterImporter.email_to_student_id("shira.avraham@example.com")
+    assert stored_students[tomer_id]["full_name"] == "תומר מזרחי"
+    assert stored_students[tomer_id]["group"] == ""
+    assert stored_students[shira_id]["full_name"] == "שירה אברהם"
+    assert stored_students[shira_id]["group"] == ""
 
     # Verify searchable roster filtering and group filtering
-    search_hits = importer.list_students(search_query="guygg197")
-    assert len(search_hits) == 1 and search_hits[0]["full_name"] == "גיא אביב"
+    search_hits = importer.list_students(search_query="daniel.cohen")
+    assert len(search_hits) == 1 and search_hits[0]["full_name"] == "דניאל כהן"
 
     unassigned_hits = importer.list_students(group_filter="unassigned")
     assert len(unassigned_hits) == 2
 
     # Verify frictionless student authentication works by student_id, email, and full_name
-    by_id = auth.authenticate_student(student_id=guy_id)
-    assert by_id["user"]["email"] == "guygg197@gmail.com"
+    by_id = auth.authenticate_student(student_id=daniel_id)
+    assert by_id["user"]["email"] == "daniel.cohen@example.com"
 
-    by_email = auth.authenticate_student(email="GUYGG197@gmail.com")
-    assert by_email["user"]["student_id"] == guy_id
+    by_email = auth.authenticate_student(email="DANIEL.COHEN@example.com")
+    assert by_email["user"]["student_id"] == daniel_id
 
-    by_name = auth.authenticate_student(full_name="בועז בן משה")
-    assert by_name["user"]["email"] == "benmo@ariel.ac.il"
+    by_name = auth.authenticate_student(full_name="תומר מזרחי")
+    assert by_name["user"]["email"] == "tomer.mizrahi@example.com"
 
     # Verify unknown student is rejected with PermissionError
     with pytest.raises(PermissionError, match="not found in the active class roster"):
-        auth.authenticate_student(email="not_in_class@gmail.com")
+        auth.authenticate_student(email="not_in_class@example.com")
 
 
 def test_roster_importer_edge_cases_nan_and_invalid_workbooks(
@@ -305,8 +305,8 @@ def test_auth_and_roster_http_endpoints_integration() -> None:
         reg_res = client.post(
             reg_path,
             json={
-                "full_name": "Prof. Boaz",
-                "email": "boaz@ariel.ac.il",
+                "full_name": "Prof. Alex",
+                "email": "alex@example.com",
                 "password": "lecturerPass123",
                 "access_code": "TA-ADMIN-2026",
             },
@@ -339,13 +339,13 @@ def test_auth_and_roster_http_endpoints_integration() -> None:
     assert auto_seeded_res.status_code == 200
     assert auto_seeded_res.json()["count"] == 104
 
-    # 6. Upload the real .xlsx file via multipart POST /api/roster/import
-    xlsx_bytes = REAL_ROSTER_XLSX.read_bytes()
+    # 6. Upload the sample .xlsx file via multipart POST /api/roster/import
+    xlsx_bytes = SAMPLE_ROSTER_XLSX.read_bytes()
     import_res = client.post(
         "/api/roster/import",
         files={
             "file": (
-                "courseid_130158_participants.xlsx",
+                "sample_roster.xlsx",
                 xlsx_bytes,
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             )
@@ -362,7 +362,7 @@ def test_auth_and_roster_http_endpoints_integration() -> None:
         files={
             "file": (
                 "roster.csv",
-                b"first_name,last_name,email\nGuy,Aviv,guygg197@gmail.com\n",
+                b"first_name,last_name,email\nDaniel,Cohen,daniel.cohen@example.com\n",
                 "text/csv",
             )
         },
@@ -371,19 +371,19 @@ def test_auth_and_roster_http_endpoints_integration() -> None:
     assert "Excel (.xlsx)" in csv_res.json()["detail"]
 
     # 7. Query imported students via GET /api/roster/students
-    list_res = client.get("/api/roster/students", params={"q": "avidorliel"})
+    list_res = client.get("/api/roster/students", params={"q": "noa.levi"})
     assert list_res.status_code == 200
     assert list_res.json()["count"] == 1
-    assert list_res.json()["students"][0]["full_name"] == "ליאל אבידור"
+    assert list_res.json()["students"][0]["full_name"] == "נועה לוי"
 
     # 8. Student logs in via POST /api/auth/student/login using a fresh client
     stu_client = TestClient(test_app)
     stu_login = stu_client.post(
         "/api/auth/student/login",
-        json={"email": "avidorliel@gmail.com"},
+        json={"email": "noa.levi@example.com"},
     )
     assert stu_login.status_code == 200
-    assert stu_login.json()["user"]["full_name"] == "ליאל אבידור"
+    assert stu_login.json()["user"]["full_name"] == "נועה לוי"
 
     # 9. Student attempting lecturer-only roster import must receive 403 Forbidden
     forbidden_res = stu_client.post("/api/roster/import?use_default_asset=true")

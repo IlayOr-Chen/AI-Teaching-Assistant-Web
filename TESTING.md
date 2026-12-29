@@ -1,12 +1,6 @@
-# Testing Plan & Verification Report (`TESTING.md`)
+# Testing Guide & Verification Report (`TESTING.md`)
 
-![Pytest](https://img.shields.io/badge/Pytest-52%2F52%20Passing-34D399?logo=pytest&logoColor=white)
-![Coverage](https://img.shields.io/badge/OOP%20Classes%20Verified-13%2F13%20(100%25)-3776AB)
-![Isolation](https://img.shields.io/badge/Firebase%20Isolation-InMemoryFirebaseAdapter-FFCA28)
-
-> **Project:** Web-Based AI Teaching Assistant (Ex2: Vibe Coding & Deep Designing, Ariel University)  
-> **Team:** Ilay (`IlayOr-Chen`) & Roie (`RoieBenyamin`)  
-> **Full Detailed QA Report (Class-by-Class Matrix, Manual E2E Test Cases, Regression Log & Raw Pytest Output):** 👉 [**`docs/06_testing_strategy.md`**](docs/06_testing_strategy.md)
+> **Full QA Report (Class-by-Class Matrix, Manual E2E Test Cases, Regression Log & Pytest Output):** [`docs/06_testing_strategy.md`](docs/06_testing_strategy.md)
 
 ---
 
@@ -58,6 +52,4 @@ python -m pytest -v
 
 ## 4. Full Testing Documentation
 
-For the complete **Class-by-Class Test Mapping**, **12-Scenario Manual Classroom E2E Test Matrix**, **Bugs Found & Regression Table**, and the **Verbatim `pytest -v` Execution Log**, see:
-
-👉 **[docs/06_testing_strategy.md](docs/06_testing_strategy.md)**
+For the complete class-by-class test mapping, manual classroom E2E test matrix, bugs found and regression table, and automated `pytest -v` output, see [docs/06_testing_strategy.md](docs/06_testing_strategy.md).

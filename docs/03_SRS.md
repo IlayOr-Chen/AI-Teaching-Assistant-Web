@@ -1,7 +1,7 @@
-# Software Requirements Specification (SRS) (To-Do #5)
+# Software Requirements Specification (SRS)
 
-> **Project:** Web-Based AI Teaching Assistant (Ex2: Vibe Coding & Deep Designing)  
-> **Team:** Ilay (`IlayOr-Chen`) & Roie (`RoieBenyamin`)
+> **Project:** Web-Based AI Teaching Assistant  
+> **Authors:** Ilay Or-Chen (`IlayOr-Chen`) & Roie Benyamin (`RoieBenyamin`)
 
 ---
 
@@ -24,7 +24,7 @@ The Web-Based AI Teaching Assistant is a modular, single-server Python **FastAPI
 * **FR-AUTH-04 (Frictionless Student Auth — No ID#):** Students authenticate by matching their case-insensitive `email`, `full_name`, or `student_id` against `/students` in Firebase RTDB without any government/university ID number.
 
 ### 2.2 Class Roster Import & Attendance Export (`RosterImporter` & `AttendanceManager`)
-* **FR-ROSTER-01 (Hebrew & English Excel Parsing):** Parse `.xlsx` files containing Hebrew headers (`שם פרטי`, `שם משפחה`, `דוא"ל`, `קבוצות`) or English equivalents, auto-seeding `assets/courseid_130158_participants.xlsx` on startup if `/students` is empty.
+* **FR-ROSTER-01 (Hebrew & English Excel Parsing):** Parse `.xlsx` files containing Hebrew headers (`שם פרטי`, `שם משפחה`, `דוא"ל`, `קבוצות`) or English equivalents, auto-seeding `assets/sample_roster.xlsx` on startup if `/students` is empty.
 * **FR-ROSTER-02 (Empty/NaN Group Handling):** Empty, `None`, `float('nan')`, or `"NaN"` cells normalize cleanly to `""` (`Unassigned`) without crashing; whole-number floats (`3.0`) normalize to `"3"`.
 * **FR-ROSTER-03 (Manual Attendance Override):** Lecturer can toggle any student's lesson status between `"present"` and `"absent"` (`method="manual"`).
 * **FR-ROSTER-04 (Spreadsheet Export):** Lecturer can download any lesson's attendance matrix as UTF-8-BOM (`.csv`) or Excel (`.xlsx`), preserving Hebrew typography in Excel.
@@ -92,12 +92,12 @@ Target RTDB URL: `https://ai-teaching-assistant-web-default-rtdb.firebaseio.com/
     }
   },
   "students": {
-    "stu_guygg197_gmail_com": {
-      "student_id": "stu_guygg197_gmail_com",
-      "first_name": "גיא",
-      "last_name": "אביב",
-      "full_name": "גיא אביב",
-      "email": "guygg197@gmail.com",
+    "stu_daniel_cohen_example_com": {
+      "student_id": "stu_daniel_cohen_example_com",
+      "first_name": "דניאל",
+      "last_name": "כהן",
+      "full_name": "דניאל כהן",
+      "email": "daniel.cohen@example.com",
       "group": "3",
       "imported_at": 1732400100
     }
@@ -115,10 +115,10 @@ Target RTDB URL: `https://ai-teaching-assistant-web-default-rtdb.firebaseio.com/
       "started_at": 1732400200,
       "closed_at": null,
       "records": {
-        "stu_guygg197_gmail_com": {
-          "student_id": "stu_guygg197_gmail_com",
-          "full_name": "גיא אביב",
-          "email": "guygg197@gmail.com",
+        "stu_daniel_cohen_example_com": {
+          "student_id": "stu_daniel_cohen_example_com",
+          "full_name": "דניאל כהן",
+          "email": "daniel.cohen@example.com",
           "group": "3",
           "status": "present",
           "method": "qr",
@@ -141,7 +141,7 @@ Target RTDB URL: `https://ai-teaching-assistant-web-default-rtdb.firebaseio.com/
   "device_cooldowns": {
     "dev_a1b2c3d4e5f6": {
       "device_id": "dev_a1b2c3d4e5f6",
-      "last_student_id": "stu_guygg197_gmail_com",
+      "last_student_id": "stu_daniel_cohen_example_com",
       "last_lesson_id": "lesson_1",
       "last_checkin_at": 1732400215,
       "expires_at": 1732401115
@@ -178,7 +178,7 @@ Target RTDB URL: `https://ai-teaching-assistant-web-default-rtdb.firebaseio.com/
   "homework_assignments": {
     "hw_1732400700_7a8b": {
       "assignment_id": "hw_1732400700_7a8b",
-      "title": "Ex2 Final Architecture Report",
+      "title": "Architecture Design Assignment",
       "deadline_ts": 1732500000,
       "ended_manually": false,
       "submissions": {}
